@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>My Valentine 💖</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: radial-gradient(circle at top, #ff8fab, #ff4d6d);
+  color: white;
+  overflow-x: hidden;
+}
+
+/* ================= GENERAL ================= */
+
+section {
+  padding: 90px 20px;
+  text-align: center;
+}
+
+.card {
+  background: rgba(255,255,255,0.18);
+  backdrop-filter: blur(14px);
+  border-radius: 30px;
+  padding: 50px;
+  max-width: 900px;
+  margin: auto;
+  box-shadow: 0 30px 60px rgba(0,0,0,0.35);
+}
+
+/* ================= HEARTS ================= */
+
+.heart {
+  position: fixed;
+  bottom: -20px;
+  animation: float 8s linear infinite;
+  opacity: 0.8;
+  pointer-events: none;
+}
+
+@keyframes float {
+  from { transform: translateY(0) scale(1); }
+  to { transform: translateY(-120vh) scale(1.7); }
+}
+
+/* ================= QUESTION ================= */
+
+h1 {
+  font-size: 38px;
+}
+
+.subtitle {
+  font-size: 18px;
+  opacity: 0.9;
+}
+
+/* ================= BUTTONS ================= */
+
+.button-area {
+  position: relative;
+  width: 360px;
+  height: 160px;
+  margin: 50px auto 20px;
+}
+
+button {
+  padding: 15px 38px;
+  font-size: 18px;
+  border: none;
+  border-radius: 40px;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+#yesBtn {
+  background: linear-gradient(135deg, #ffccd5, #ff4d6d);
+  color: #6a040f;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+  transition: transform 0.3s ease;
+}
+
+#yesBtn:hover {
+  transform: scale(1.15);
+}
+
+#noBtn {
+  position: absolute;
+  background: #fff;
+  color: #333;
+  left: 55%;
+  top: 55%;
+  transition: transform 0.15s linear;
+}
+
+
+/* ================= QUOTES ================= */
+
+.quote {
+  margin-top: 30px;
+  font-size: 22px;
+  font-style: italic;
+  min-height: 30px;
+}
+
+/* ================= GIFTS ================= */
+
+.gifts {
+  display: flex;
+  justify-content: center;
+  gap: 35px;
+  margin-top: 35px;
+  flex-wrap: wrap;
+}
+
+.gift {
+  font-size: 65px;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.gift:hover {
+  transform: scale(1.35) rotate(8deg);
+}
+
+/* ================= GALLERY ================= */
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px,1fr));
+  gap: 25px;
+  margin-top: 35px;
+}
+
+.gallery img {
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+  border-radius: 22px;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+  transition: transform 0.3s ease;
+}
+
+.gallery img:hover {
+  transform: scale(1.08);
+}
+</style>
+</head>
+
+<body>
+<audio id="bgMusic" loop>
+  <source src="Perfect.mp3" type="audio/mpeg">
+</audio>
+
+
+<!-- 💖 PROPOSAL -->
+<section class="main_card">
+  <div class="card">
+    <h1>Hetvi, Will You Be My Valentine? 💖</h1>
+    <p class="subtitle">
+      Not just today… but every Valentine for the rest of our lives 💍
+    </p>
+
+    <div class="button-area" id="buttonArea">
+      <button id="yesBtn">YES 😍</button>
+      <button id="noBtn">NO 🙃</button>
+    </div>
+
+    <div class="quote" id="quote"></div>
+  </div>
+</section>
+
+<!-- 💌 FEELINGS -->
+<section>
+  <div class="card">
+    <h2>My Heart Speaks 💌</h2>
+    <p style="font-size:20px;line-height:1.9;">
+      Loving you is the easiest and most beautiful thing I have ever done.<br><br>
+      You are my peace in chaos, my smile on hard days, and my home wherever we are.<br><br>
+      I don’t just want to celebrate Valentine’s Day with you…  
+      I want to build a life with you, grow old with you,  
+      and choose you — today, tomorrow, and forever 💍❤️
+    </p>
+  </div>
+</section>
+
+<!-- 🎁 GIFTS -->
+<section>
+  <div class="card">
+    <h2>Little Surprises for You 🎁</h2>
+    <div class="gifts">
+      <div class="gift" onclick="showGift('flowers')">🌹</div>
+      <div class="gift" onclick="showGift('choco')">🍫</div>
+      <div class="gift" onclick="showGift('ring')">💍</div>
+    </div>
+    <p id="giftMsg" style="margin-top:30px;font-size:22px;"></p>
+  </div>
+</section>
+
+<!-- 📸 MEMORIES -->
+<section>
+  <div class="card">
+    <h2>Our Love Story 📸</h2>
+    <div class="gallery">
+      <img src="img1.jpg">
+      <img src="img2.jpg">
+      <img src="img3.jpg">
+      <img src="img4.jpg">
+    </div>
+    <p style="margin-top:20px;font-size:18px;">
+      Every picture holds a thousand feelings 💖
+    </p>
+  </div>
+</section>
+
+<script>
+/* ================= FAST NO BUTTON (LOCKED TO MAIN CARD) ================= */
+
+const noBtn = document.getElementById("noBtn");
+const card = document.querySelector(".main_card");
+
+function moveNoFast() {
+  const cardRect = card.getBoundingClientRect();
+  const btnRect = noBtn.getBoundingClientRect();
+
+  const padding = 30;
+
+  const maxX = cardRect.width - btnRect.width - padding;
+  const maxY = cardRect.height - btnRect.height - padding;
+
+  const x = Math.random() * maxX;
+  const y = Math.random() * maxY;
+
+  noBtn.style.transform = `translate(${x}px, ${y}px)`;
+}
+
+/* SUPER FAST reaction */
+noBtn.addEventListener("mouseenter", moveNoFast);
+noBtn.addEventListener("mousemove", moveNoFast);
+noBtn.addEventListener("touchstart", moveNoFast);
+
+/* ================= YES BUTTON ================= */
+document.getElementById("yesBtn").onclick = () => {
+  document.body.innerHTML = `
+    <div style="
+      height:100vh;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      align-items:center;
+      background:radial-gradient(circle,#ffb3c6,#ff4d6d);
+      color:white;
+      text-align:center;
+    ">
+      <h1 style="font-size:60px;">Your Wife Said YES 😍💍</h1>
+      <p style="font-size:28px;">Thank you for the yes My Rasmalai... ❤️</p>
+    </div>
+  `;
+};
+
+/* ================= QUOTES ================= */
+const quotes = [
+  "I choose you — today and always ❤️",
+  "You are my forever 💕",
+  "My heart found its home in you ✨",
+  "Every love story is beautiful, but ours is my favorite 💖"
+];
+
+let i = 0;
+setInterval(() => {
+  document.getElementById("quote").innerText = quotes[i];
+  i = (i + 1) % quotes.length;
+}, 2800);
+
+/* ================= GIFTS ================= */
+function showGift(type) {
+  const msg = document.getElementById("giftMsg");
+  if (type === "flowers") msg.innerHTML = "Flowers for the love of my life 🌹";
+  if (type === "choco") msg.innerHTML = "Sweet like chocolate, sweeter like you 🍫❤️";
+  if (type === "ring") msg.innerHTML = "One ring. One heart. One forever 💍";
+}
+
+/* ================= FLOATING HEARTS ================= */
+setInterval(() => {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "💖";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = Math.random() * 22 + 18 + "px";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 8000);
+}, 300);
+
+/* ================= BACKGROUND MUSIC ================= */
+
+const music = document.getElementById("bgMusic");
+music.volume = 0.5;
+
+/* Try autoplay */
+window.addEventListener("load", () => {
+  const playPromise = music.play();
+  if (playPromise !== undefined) {
+    playPromise.catch(() => {
+      // Autoplay blocked — wait for user interaction
+    });
+  }
+});
+
+/* Start music on first interaction (CLICK / TAP) */
+document.addEventListener("click", startMusic, { once: true });
+document.addEventListener("touchstart", startMusic, { once: true });
+
+function startMusic() {
+  music.play();
+}
+
+</script>
+
+
+</body>
+</html>
